@@ -3,7 +3,7 @@
 > **类型**: concept
 > **创建时间**: 2026-07-01
 > **最后更新**: 2026-07-01
-> **来源**: [[raw/Complex_Frequency.pdf]]
+> **来源**: [[raw/Complex_Frequency.pdf]], [[raw/A Complex Frequency-Based Control for Inverter-Based Resources.pdf]], [[raw/Taxonomy of Power Converter Control Schemes Based on the Complex Frequency Concept.pdf]]
 
 ## 摘要
 Complex Frequency（复频率）是由 [[entities/federico-milano]] 提出的电力系统新概念，将传统的频率定义扩展为复数量 η̄ = ρ + jω。其中虚部 ω 为常规意义上的角频率偏差（相对于同步参考），实部 ρ 为电压幅值变化率与幅值之比（ρ = v̇/v = u̇），表征电压幅值的动态变化。该概念统一了频率和电压幅值变化的描述，使得功率注入与频率变化之间的耦合关系可以被严格且紧凑地表达。
@@ -58,14 +58,30 @@ $$\dot{\bar{v}} = \bar{v} \circ \bar{\eta}$$
 - **精确性**: 仅忽略电磁暂态（QSS 近似），在机电暂态时间尺度上是精确的
 - **一般性**: 提供框架研究任何设备对本地频率变化的动态效应
 - **系统性**: 提供解析工具确定每个设备对母线频率的影响
+- **可操作性**: 可作为控制参考（η_ref = 0 + jω_o），用于设计 IBR 控制器（参见 [[concepts/eta-control]]）
+- **可量化**: 通过 [[concepts/performance-index-mu]] 可度量电压总变化量
+
+### 应用拓展
+CF 概念已从分析工具发展为控制设计工具：
+- **控制设计**: [[concepts/eta-control]] 将 CF 作为 IBR 电流参考的动态参考 → [[topics/cf-based-control-for-ibrs]]
+- **控制分类**: 用于功率变换器控制方案的系统分类 → [[concepts/converter-control-taxonomy]], [[topics/cf-converter-control-taxonomy]]
+- **导数算子推广**: 从电压/电流推广为通用导数算子 η̄_u，适用于任意复信号 → [[concepts/cf-derivative-operator]]
+- **内部频率定义**: 通过 CF 定义变换器内部频率，与同步机转子频率类比 → [[concepts/internal-frequency]]
+- **动态建模**: 用于电力系统动态的通用双线性表述 [27]
+- **同步推广**: 用于 converter-based 系统的复频率同步 [28]
+- **性能量化**: 基于 CF 的 [[concepts/performance-index-mu]] 度量局部动态性能 [22]
 
 ## 关联
-- 相关实体: [[entities/federico-milano]], [[entities/ucd]]
-- 相关概念: [[concepts/frequency-divider-formula]], [[concepts/parks-vector]], [[concepts/qss-model]], [[concepts/center-of-inertia]]
-- 参见: [[topics/complex-frequency-theory]]
+- 相关实体: [[entities/federico-milano]], [[entities/ucd]], [[entities/imdea-energy]]
+- 相关概念: [[concepts/frequency-divider-formula]], [[concepts/parks-vector]], [[concepts/qss-model]], [[concepts/center-of-inertia]], [[concepts/eta-control]], [[concepts/performance-index-mu]], [[concepts/cf-derivative-operator]], [[concepts/internal-frequency]], [[concepts/converter-control-taxonomy]]
+- 参见: [[topics/complex-frequency-theory]], [[topics/cf-based-control-for-ibrs]], [[topics/cf-converter-control-taxonomy]]
 
 ## 引用来源
 - [1] [[raw/Complex_Frequency.pdf]] — 论文全文，Sections II–III 及 Appendices A–B
+- [2] [[raw/A Complex Frequency-Based Control for Inverter-Based Resources.pdf]] — Appendix A CF 定义、应用拓展引用
+- [3] [[raw/Taxonomy of Power Converter Control Schemes Based on the Complex Frequency Concept.pdf]] — Section II, CF 导数算子推广及变换器控制分类应用
 
 ## 变更记录
 - 2026-07-01: 初始创建，来源 [[raw/Complex_Frequency.pdf]]
+- 2026-07-01: 新增控制应用、性能量化属性及交叉引用，来源 [[raw/A Complex Frequency-Based Control for Inverter-Based Resources.pdf]]
+- 2026-07-01: 新增导数算子推广、内部频率、变换器控制分类应用，来源 [[raw/Taxonomy of Power Converter Control Schemes Based on the Complex Frequency Concept.pdf]]
